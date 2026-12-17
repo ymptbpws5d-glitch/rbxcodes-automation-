@@ -1,4 +1,4 @@
 {
   "siteBaseUrl": "https://rbxcodes.online",
-  "gamePathTemplate": "/games/{slug}"
+  "gamePathTemplate": "/codes/{slug}"
 }

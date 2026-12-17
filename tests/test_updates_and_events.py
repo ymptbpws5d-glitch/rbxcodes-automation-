@@ -72,7 +72,7 @@ class UpdateFeedTests(unittest.TestCase):
                 "summary": "Old notes",
                 "iconUrl": "https://cdn.example/old.png",
                 "robloxUrl": "https://www.roblox.com/games/2753915549",
-                "rbxcodesUrl": "https://rbxcodes.online/games/blox-fruits",
+                "rbxcodesUrl": "https://rbxcodes.online/codes/blox-fruits",
             }
         ]
         rows = {
@@ -99,7 +99,7 @@ class UpdateFeedTests(unittest.TestCase):
             CATALOG,
             icons={994732206: "https://cdn.example/bf.png", 383310974: "https://cdn.example/am.png"},
             site_base="https://rbxcodes.online",
-            game_path="/games/{slug}",
+            game_path="/codes/{slug}",
             fetched_ids={994732206, 383310974},
         )
         self.assertEqual([item["slug"] for item in feed], ["adopt-me", "blox-fruits"])
@@ -107,7 +107,7 @@ class UpdateFeedTests(unittest.TestCase):
         self.assertEqual(blox["previousUpdatedAt"], "2026-01-01T00:00:00.000Z")
         self.assertEqual(blox["updatedAt"], "2026-12-09T05:39:32.674Z")
         self.assertIn("Dragon rework", blox["summary"])
-        self.assertEqual(blox["rbxcodesUrl"], "https://rbxcodes.online/games/blox-fruits")
+        self.assertEqual(blox["rbxcodesUrl"], "https://rbxcodes.online/codes/blox-fruits")
         self.assertEqual(blox["robloxUrl"], "https://www.roblox.com/games/2753915549")
         self.assertNotIn("playing", blox)
         adopt = feed[0]
@@ -126,7 +126,7 @@ class UpdateFeedTests(unittest.TestCase):
                 "summary": "Update:\nDragon rework",
                 "iconUrl": "https://cdn.example/old.png",
                 "robloxUrl": "https://www.roblox.com/games/2753915549",
-                "rbxcodesUrl": "https://rbxcodes.online/games/blox-fruits",
+                "rbxcodesUrl": "https://rbxcodes.online/codes/blox-fruits",
             }
         ]
         rows = {
@@ -144,7 +144,7 @@ class UpdateFeedTests(unittest.TestCase):
             CATALOG,
             icons={994732206: "https://cdn.example/new.png"},
             site_base="https://rbxcodes.online",
-            game_path="/games/{slug}",
+            game_path="/codes/{slug}",
             fetched_ids={994732206},
         )
         self.assertEqual(feed[0]["summary"], "Update:\nDragon rework")
@@ -162,7 +162,7 @@ class UpdateFeedTests(unittest.TestCase):
                 "summary": "Kept",
                 "iconUrl": "",
                 "robloxUrl": "https://www.roblox.com/games/2753915549",
-                "rbxcodesUrl": "https://rbxcodes.online/games/blox-fruits",
+                "rbxcodesUrl": "https://rbxcodes.online/codes/blox-fruits",
             }
         ]
         feed = build_update_feed(
@@ -171,7 +171,7 @@ class UpdateFeedTests(unittest.TestCase):
             CATALOG,
             icons={},
             site_base="https://rbxcodes.online",
-            game_path="/games/{slug}",
+            game_path="/codes/{slug}",
             fetched_ids=set(),
         )
         self.assertEqual(feed, previous)
@@ -246,7 +246,7 @@ class EventTests(unittest.TestCase):
             game=CATALOG[994732206],
             now=NOW,
             site_base="https://rbxcodes.online",
-            game_path="/games/{slug}",
+            game_path="/codes/{slug}",
         )
         self.assertEqual([event["eventId"] for event in events], ["200", "300"])
         self.assertEqual(events[0]["eventStatus"], "active")
@@ -254,7 +254,7 @@ class EventTests(unittest.TestCase):
         self.assertEqual(events[0]["slug"], "blox-fruits")
         self.assertEqual(events[0]["gameName"], "Blox Fruits")
         self.assertEqual(events[0]["eventUrl"], "https://www.roblox.com/events/200")
-        self.assertEqual(events[0]["rbxcodesUrl"], "https://rbxcodes.online/games/blox-fruits")
+        self.assertEqual(events[0]["rbxcodesUrl"], "https://rbxcodes.online/codes/blox-fruits")
         self.assertEqual(
             validate_live_events({"generatedAt": "t", "events": events}),
             [],
@@ -267,7 +267,7 @@ class EventTests(unittest.TestCase):
                 game=CATALOG[994732206],
                 now=NOW,
                 site_base="https://rbxcodes.online",
-                game_path="/games/{slug}",
+                game_path="/codes/{slug}",
             ),
             [],
         )

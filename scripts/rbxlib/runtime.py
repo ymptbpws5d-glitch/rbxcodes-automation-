@@ -30,9 +30,9 @@ def utc_today() -> str:
 def load_site(root: Path) -> dict:
     site = load_json(
         root / "config" / "site.json",
-        {"siteBaseUrl": "https://rbxcodes.online", "gamePathTemplate": "/games/{slug}"},
+        {"siteBaseUrl": "https://rbxcodes.online", "gamePathTemplate": "/codes/{slug}"},
     )
     return {
         "siteBaseUrl": site.get("siteBaseUrl") or "https://rbxcodes.online",
-        "gamePathTemplate": site.get("gamePathTemplate") or "/games/{slug}",
+        "gamePathTemplate": site.get("gamePathTemplate") or "/codes/{slug}",
     }

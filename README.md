@@ -82,7 +82,7 @@ Umfang steht in `config/tracking.json` unter `monthlyRanking`.
 ```json
 {
   "siteBaseUrl": "https://rbxcodes.online",
-  "gamePathTemplate": "/games/{slug}"
+  "gamePathTemplate": "/codes/{slug}"
 }
 ```
 
